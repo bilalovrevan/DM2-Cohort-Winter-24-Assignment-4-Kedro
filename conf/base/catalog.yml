@@ -1,0 +1,136 @@
+# Raw data from local CSV files
+raw_customers:
+  type: spark.SparkDataset
+  filepath: data/01_raw/jaffle_shop/raw_customers.csv
+  file_format: csv
+  load_args:
+    header: true
+    inferSchema: true
+  save_args:
+    header: true
+
+raw_orders:
+  type: spark.SparkDataset
+  filepath: data/01_raw/jaffle_shop/raw_orders.csv
+  file_format: csv
+  load_args:
+    header: true
+    inferSchema: true
+  save_args:
+    header: true
+
+raw_payments:
+  type: spark.SparkDataset
+  filepath: data/01_raw/jaffle_shop/raw_payments.csv
+  file_format: csv
+  load_args:
+    header: true
+    inferSchema: true
+  save_args:
+    header: true
+
+# Intermediate datasets
+stg_customers:
+  type: spark.SparkDataset
+  filepath: data/02_intermediate/stg_customers.parquet
+  file_format: parquet
+  save_args:
+    mode: overwrite
+
+stg_orders:
+  type: spark.SparkDataset
+  filepath: data/02_intermediate/stg_orders.parquet
+  file_format: parquet
+  save_args:
+    mode: overwrite
+
+stg_payments:
+  type: spark.SparkDataset
+  filepath: data/02_intermediate/stg_payments.parquet
+  file_format: parquet
+  save_args:
+    mode: overwrite
+
+# Primary datasets
+customers:
+  type: spark.SparkDataset
+  filepath: data/03_primary/customers.parquet
+  file_format: parquet
+  save_args:
+    mode: overwrite
+
+orders:
+  type: spark.SparkDataset
+  filepath: data/03_primary/orders.parquet
+  file_format: parquet
+  save_args:
+    mode: overwrite
+
+# Feature datasets
+order_payments:
+  type: spark.SparkDataset
+  filepath: data/04_feature/order_payments.parquet
+  file_format: parquet
+  save_args:
+    mode: overwrite
+
+# Model input
+customer_orders:
+  type: spark.SparkDataset
+  filepath: data/05_model_input/customer_orders.parquet
+  file_format: parquet
+  save_args:
+    mode: overwrite
+
+# Reporting datasets
+final_customer_orders:
+  type: spark.SparkDataset
+  filepath: data/07_reporting/final_customer_orders.parquet
+  file_format: parquet
+  save_args:
+    mode: overwrite
+
+final_customer_orders_csv:
+  type: spark.SparkDataset
+  filepath: data/07_reporting/final_customer_orders.csv
+  file_format: csv
+  save_args:
+    mode: overwrite
+    header: true
+
+# Azure Blob Storage output
+# conf/base/catalog.yml (Sadece Azure kısmı)
+# conf/base/catalog.yml (Sadece Azure kısmı)
+support_tickets_raw:
+  type: spark.SparkDataSet 
+  # URL'nin tamamının çift tırnak (") içine alındığından emin olun.
+  filepath: "https://jafshop.blob.core.windows.net/jafshop-tickets-jsonl?${azure_blob_sas.sas_token}"
+  
+  file_format: json
+  load_args:
+    format: json
+
+# ----------------------------------------------------------------------
+# Raw Data: Harici sistemlerden (CSV, Azure, API) çekilen ham veriler
+# ----------------------------------------------------------------------
+
+# CSV Dosyaları (Raw Layer)
+raw_orders_csv:
+  type: pandas.CSVDataSet
+  filepath: data/01_raw/orders.csv
+  # ... diğer CSV dosyalarınız ...
+
+# Azure'dan indirilen Destek Talepleri (Raw Layer)
+# Bu katalog girişi, 'download_support_tickets' node'u tarafından üretilecektir.
+support_tickets_jsonl_local_path:
+  # Bu, Python node'unun döndüreceği dosya yolunu (string) alır.
+  type: str
+  # Hafızada kalacağı için versiyonlamaya gerek yok
+  # Bu veri setini kullanacak node'lar için bir sonraki tanım:
+  
+
+# ----------------------------------------------------------------------
+# Intermediate Layer: Temizlenmiş ve birleştirilmiş veriler (Bronze/Silver Layer)
+# ----------------------------------------------------------------------
+
+# ... Diğer kataloğ girişleriniz ...

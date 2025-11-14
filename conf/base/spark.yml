@@ -1,0 +1,18 @@
+# conf/base/spark.yml
+
+spark:
+  app_name: "RestoranPipeline"
+  master: "local[*]"
+  
+  # --- 1. JAR Dosyalarını Yükle (Hala Gerekli) ---
+  jars:
+    - "lib/jars/hadoop-azure-3.3.6.jar" 
+    - "lib/jars/azure-storage-blob-12.25.1.jar" 
+
+  # --- 2. Conf'u Basitleştir ---
+  conf:
+    # Hadoop FS yapılandırmasını kaldırıyoruz.
+    # Sadece temel ayarları tutun.
+    spark.driver.maxResultSize: "2g"
+    spark.driver.memory: "4g"
+    # ... (diğer temel ayarlar)
